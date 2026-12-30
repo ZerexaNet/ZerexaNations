@@ -1,0 +1,39 @@
+# ZerexaNations 配置
+# 护照签名密钥: 留空时首次启动自动生成, 请勿泄露或修改 (修改后旧护照全部失效)
+passport-secret: ""
+
+# 创建国家费用 (Vault 经济, 0 = 免费)
+nation-create-fee: 0
+# 护照签发费用 (进入该国国库)
+passport-fee: 10
+# 护照有效期 (天)
+passport-valid-days: 365
+# 是否允许双重国籍
+allow-dual-citizenship: false
+# 边检: 创造/旁观模式是否免检
+border-bypass-creative: true
+# 边检拒绝提示冷却 (毫秒)
+border-deny-cooldown-ms: 3000
+# 签证默认有效期 (天) 与上限
+visa-default-days: 30
+visa-max-days: 365
+
+# ===== 外交系统 =====
+diplomacy:
+  # 决策模式 (用户选择): algorithm=规则算法 / ai=AI接口决策 / off=关闭AI国家自动行动
+  mode: algorithm
+  # 条约默认期限 (天)
+  treaty-default-days: 30
+  # AI 国家自动外交间隔 (分钟, 0=关闭自动)
+  ai-nation-interval-minutes: 30
+  ai:
+    # OpenAI 兼容接口 (OpenAI / DeepSeek / 通义 / 本地 Ollama 等均可)
+    base-url: "https://api.openai.com/v1"
+    api-key: ""
+    model: "gpt-4o-mini"
+    timeout-seconds: 30
+
+# 海关: 入境携带违禁品是否没收 (false=仅拒绝入境)
+customs-confiscate: false
+# 选举投票时长 (小时)
+election-hours: 24

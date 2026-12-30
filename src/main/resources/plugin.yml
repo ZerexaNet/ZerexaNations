@@ -1,0 +1,39 @@
+name: ZerexaNations
+version: 2.0.0
+main: net.zerexa.nations.ZerexaNations
+api-version: '26.3'
+folia-supported: true
+author: hekuo
+description: 国家、公民、护照、签证、边检与外交系统 (算法/AI 双模式)
+softdepend: [Vault, EzEconomy, LuckPerms, PlaceholderAPI]
+commands:
+  nation:
+    description: 国家系统
+    usage: /nation help
+    aliases: [guojia, n]
+  passport:
+    description: 护照
+    usage: /passport help
+    aliases: [huzhao]
+  visa:
+    description: 签证
+    usage: /visa help
+    aliases: [qianzheng]
+  border:
+    description: 边境与边检
+    usage: /border help
+    aliases: [bianjing]
+  diplomacy:
+    description: 外交系统
+    usage: /diplomacy help
+    aliases: [waijiao]
+permissions:
+  zerexa.nations.admin:
+    description: 国家系统管理员
+    default: op
+  zerexa.nations.create:
+    description: 创建国家
+    default: true
+  zerexa.nations.border.bypass:
+    description: 免边检通行
+    default: op
