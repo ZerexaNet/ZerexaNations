@@ -21,9 +21,17 @@ public final class DiplomacyCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd,
                              @NotNull String label, @NotNull String[] args) {
-        if (args.length == 0) { relations(sender, null); return true; }
+        if (args.length == 0) {
+            if (sender instanceof Player p) plugin.gui.openDiplomacy(p);
+            else relations(sender, null);
+            return true;
+        }
         switch (args[0].toLowerCase()) {
             case "help" -> help(sender);
+            case "gui" -> {
+                if (sender instanceof Player p) plugin.gui.openDiplomacy(p);
+                else ZerexaNations.err(sender, "仅玩家可用");
+            }
             case "relations" -> relations(sender, args.length > 1 ? args[1] : null);
             case "propose" -> propose(sender, args);
             case "treaties" -> treaties(sender);

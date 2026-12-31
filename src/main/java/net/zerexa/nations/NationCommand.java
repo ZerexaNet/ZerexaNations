@@ -20,9 +20,16 @@ public final class NationCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd,
                              @NotNull String label, @NotNull String[] args) {
-        if (args.length == 0) { help(sender); return true; }
+        if (args.length == 0) {
+            if (sender instanceof Player p) plugin.gui.openMain(p); else help(sender);
+            return true;
+        }
         switch (args[0].toLowerCase()) {
             case "help" -> help(sender);
+            case "gui" -> {
+                if (sender instanceof Player p) plugin.gui.openMain(p);
+                else ZerexaNations.err(sender, "仅玩家可用");
+            }
             case "list" -> list(sender);
             case "create" -> create(sender, args);
             case "info" -> info(sender, args);
@@ -59,6 +66,7 @@ public final class NationCommand implements CommandExecutor, TabCompleter {
 
     private void help(CommandSender s) {
         String[] lines = {
+            "/nation gui - 图形化界面 (无参数直接打开)",
             "/nation list - 国家列表",
             "/nation create <代码3位> <国名> - 创建国家 (你成为领袖)",
             "/nation info [代码] - 国家信息",
@@ -566,7 +574,7 @@ public final class NationCommand implements CommandExecutor, TabCompleter {
                                       @NotNull String label, @NotNull String[] args) {
         if (args.length == 1) return filter(List.of("list","create","info","apply","applications",
                 "approve","reject","leave","kick","promote","demote","setcapital","capital",
-                "bank","members","disband","policy","tax","contraband","stats","election","aicreate"), args[0]);
+                "bank","members","disband","policy","tax","contraband","stats","election","aicreate","gui"), args[0]);
         if (args.length == 2 && List.of("info","apply","capital","members").contains(args[0].toLowerCase()))
             return filter(new ArrayList<>(store().nations.keySet()), args[1]);
         if (args.length == 2 && args[0].equalsIgnoreCase("bank"))

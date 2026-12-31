@@ -18,6 +18,7 @@ public final class ZerexaNations extends JavaPlugin {
     public NationsStore store;
     public PassportItem passportItem;
     public DiplomacyEngine diplomacy;
+    public NationsGui gui;
     private Economy economy;
     private String secret;
 
@@ -63,6 +64,8 @@ public final class ZerexaNations extends JavaPlugin {
         getCommand("diplomacy").setTabCompleter(dipCmd);
         diplomacy = new DiplomacyEngine(this);
         getServer().getPluginManager().registerEvents(new BorderListener(this), this);
+        gui = new NationsGui(this);
+        getServer().getPluginManager().registerEvents(gui, this);
         new NationsAPI(this);
         // AI 国家定期外交 + 选举到期结算
         long intervalMin = getConfig().getLong("diplomacy.ai-nation-interval-minutes", 30);
